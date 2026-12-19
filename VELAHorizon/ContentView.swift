@@ -6,6 +6,7 @@ struct ContentView: View {
     @StateObject private var location = LocationManager()
     @State private var mapView: MLNMapView?
     @State private var showSearch = false
+    @State private var recenterToken = 0
 
     private let cyan = Color(red: 0.05, green: 0.83, blue: 0.96)
     private let panel = Color(red: 0.025, green: 0.075, blue: 0.16)
@@ -17,7 +18,7 @@ struct ContentView: View {
             VStack(spacing: 0) {
                 header
                 ZStack(alignment: .top) {
-                    VelaMapView(coordinate: location.coordinate) { map in
+                    VelaMapView(coordinate: location.coordinate, recenterToken: recenterToken) { map in
                         mapView = map
                     }
                     .ignoresSafeArea(edges: .bottom)
@@ -54,6 +55,7 @@ struct ContentView: View {
                             Spacer()
                             Button {
                                 location.recenter()
+                                recenterToken += 1
                                 if let coordinate = location.coordinate {
                                     mapView?.setCenter(coordinate, zoomLevel: 16, animated: true)
                                 }
