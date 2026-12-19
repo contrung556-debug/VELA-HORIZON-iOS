@@ -1,5 +1,6 @@
 import SwiftUI
 import MapLibre
+import CoreLocation
 
 struct VelaMapView: UIViewRepresentable {
     var coordinate: CLLocationCoordinate2D?
