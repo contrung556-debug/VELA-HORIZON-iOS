@@ -1,0 +1,25 @@
+name: VELAHorizon
+options:
+  bundleIdPrefix: com.velahorizon
+  deploymentTarget:
+    iOS: "16.0"
+packages:
+  MapLibre:
+    url: https://github.com/maplibre/maplibre-native-distribution
+    from: 6.0.0
+targets:
+  VELAHorizon:
+    type: application
+    platform: iOS
+    sources:
+      - VELAHorizon
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.velahorizon.ios
+        INFOPLIST_KEY_CFBundleDisplayName: VELA HORIZON
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: VELA uses your location to show your position and support navigation.
+        INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription: VELA may use your location during an active navigation session.
+        SWIFT_VERSION: 5.9
+        TARGETED_DEVICE_FAMILY: "1"
+    dependencies:
+      - package: MapLibre
