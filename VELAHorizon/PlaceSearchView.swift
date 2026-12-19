@@ -56,7 +56,13 @@ struct PlaceSearchView: View {
                 .scrollContentBackground(.hidden)
                 .overlay {
                     if query.isEmpty {
-                        ContentUnavailableView("Tìm điểm đến", systemImage: "map", description: Text("Nhập tên đường, địa chỉ, địa danh hoặc điểm du lịch ở Việt Nam."))
+                        VStack(spacing: 10) {
+                            Image(systemName: "map").font(.largeTitle).foregroundStyle(.cyan)
+                            Text("Tìm điểm đến").font(.headline)
+                            Text("Nhập tên đường, địa chỉ, địa danh hoặc điểm du lịch ở Việt Nam.")
+                                .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                        }
+                        .padding(24)
                     }
                 }
             }
