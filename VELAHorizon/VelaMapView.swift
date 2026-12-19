@@ -5,6 +5,7 @@ import CoreLocation
 struct VelaMapView: UIViewRepresentable {
     var coordinate: CLLocationCoordinate2D?
     var recenterToken: Int = 0
+    var onMapReady: ((MLNMapView) -> Void)? = nil
 
     func makeCoordinator() -> Coordinator {
         Coordinator()
@@ -24,6 +25,7 @@ struct VelaMapView: UIViewRepresentable {
             zoomLevel: 12,
             animated: false
         )
+        onMapReady?(map)
         return map
     }
 
