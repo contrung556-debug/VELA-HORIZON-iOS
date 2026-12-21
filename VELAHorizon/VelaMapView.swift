@@ -51,11 +51,11 @@ struct VelaMapView: UIViewRepresentable {
         let oldCoordinates = context.coordinator.lastRouteCoordinates
         if oldCoordinates.count != routeCoordinates.count ||
             zip(oldCoordinates, routeCoordinates).contains(where: { $0.latitude != $1.latitude || $0.longitude != $1.longitude }) {
-            if let old = context.coordinator.routeOverlay { map.removeOverlay(old) }
+            if let old = context.coordinator.routeOverlay { map.remove(old) }
             context.coordinator.routeOverlay = nil
             if routeCoordinates.count > 1 {
                 let overlay = MLNPolyline(coordinates: routeCoordinates, count: UInt(routeCoordinates.count))
-                map.addOverlay(overlay)
+                map.add(overlay)
                 context.coordinator.routeOverlay = overlay
                 let bounds = overlay.overlayBounds
                 map.setVisibleCoordinateBounds(bounds, edgePadding: UIEdgeInsets(top: 90, left: 35, bottom: 180, right: 35), animated: true)
