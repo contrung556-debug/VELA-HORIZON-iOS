@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 import CoreLocation
 
 struct VelaRouteStep: Identifiable, Decodable {
@@ -82,6 +83,8 @@ final class RoutingService: ObservableObject {
             route = nil
         }
     }
+
+    func clear() { route = nil; errorMessage = nil }
 
     private static func instruction(for maneuver: Response.Route.Step.Maneuver, road: String) -> String {
         let modifier = maneuver.modifier ?? ""
