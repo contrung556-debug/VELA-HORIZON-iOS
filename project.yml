@@ -19,6 +19,7 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: VELA HORIZON
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: VELA uses your location to show your position and support navigation.
         INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription: VELA may use your location during an active navigation session.
+        GENERATE_INFOPLIST_FILE: YES
         SWIFT_VERSION: 5.9
         TARGETED_DEVICE_FAMILY: "1"
     dependencies:
